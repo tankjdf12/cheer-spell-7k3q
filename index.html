@@ -152,6 +152,21 @@
     font-size: 15px; padding: 3px 10px; border-radius: 999px; box-shadow: 0 3px 0 #d99b00; }
   body.kid-lucy header h1 { color: #0a8c82; }
   @media (max-width: 560px) { .pom { width: 80px; height: 80px; } .tile { width: 44px; height: 56px; font-size: 30px; line-height: 56px; } }
+  /* winter break semester review */
+  .review-box { margin: 4px 0 14px; padding: 12px 12px 6px; border-radius: 20px; background: #eef7ff; border: 3px dashed #7fb3e6; }
+  .review-box .review-title { font-size: clamp(22px, 3.4vw, 30px); font-weight: bold; color: #1d5fa8; margin: 0 0 2px; }
+  .review-box .review-sub { font-size: 15px; color: #4a6a8a; margin: 0 0 8px; }
+  .review-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .review-btn { font-family: inherit; font-weight: bold; cursor: pointer; border: 2px solid #9cc4ea; background: #fff; color: #1d4f86;
+    border-radius: 14px; padding: 8px 12px; font-size: 16px; line-height: 1.15; min-width: 104px; }
+  .review-btn small { display: block; font-weight: normal; font-size: 12px; color: #6b86a3; }
+  .review-btn.on { background: #1d5fa8; border-color: #14457c; color: #fff; box-shadow: 0 4px 0 #0f3560; }
+  .review-btn.on small { color: #dbeafe; }
+  .review-btn.all { background: #fff4cc; border-color: #e0b93a; color: #6b4b00; min-width: 220px; font-size: 18px; }
+  .review-btn.all.on { background: #f2b705; border-color: #c79200; color: #3d2c00; box-shadow: 0 4px 0 #a87b00; }
+  .review-btn.all.on small { color: #3d2c00; }
+  .dots.many .dot { width: 12px; height: 12px; border-width: 1px; }
+  .dots.many { gap: 4px; }
 </style>
 </head>
 <body>
@@ -185,6 +200,11 @@
       <p class="big" id="startBig">Ready, OK! Let's cheer through your spelling words, Sawyer! 🎀</p>
       <p class="sub" id="weekInfo"></p>
       <p class="sub muted" id="countInfo"></p>
+      <div class="review-box" id="reviewBox" style="display:none">
+        <p class="review-title">❄️ Winter Break Review ⛄</p>
+        <p class="review-sub" id="reviewSub">Pick a week, or practice all the semester words mixed together!</p>
+        <div class="review-grid" id="reviewGrid"></div>
+      </div>
       <div class="warn" id="voiceWarn"></div>
       <div>
         <button class="btn huge" id="startAllBtn">▶ Start!</button>
@@ -331,7 +351,7 @@
   "choice": "It was a hard choice.",
   "snowplow": "The snowplow cleared the road."
  },
- "built": "2026-12-11 11:53"
+ "built": "2026-12-29 18:49"
 }</script>
 <script id="words-lucy" type="application/json">{
  "week": "Week 18",
@@ -414,7 +434,1211 @@
    "zzz"
   ]
  },
- "built": "2026-12-11 11:53"
+ "built": "2026-12-29 18:49"
+}</script>
+<script id="semester-sawyer" type="application/json">{
+ "title": "Winter Break Review",
+ "subtitle": "All semester spelling words",
+ "default_when": {
+  "week": "Week 17",
+  "dates": "December 14 - December 18, 2026"
+ },
+ "weeks": [
+  {
+   "week": "Week 1",
+   "dates": "August 17 - August 21, 2026",
+   "unit": "short vowels a & i",
+   "test_date": "Friday, August 21, 2026",
+   "words": [
+    "clap",
+    "rack",
+    "click",
+    "camp",
+    "grabs",
+    "pink",
+    "hand",
+    "glad",
+    "sick",
+    "stamp",
+    "bill",
+    "grin",
+    "snack",
+    "miss",
+    "lift",
+    "cat",
+    "bit",
+    "man",
+    "anthill",
+    "cramp"
+   ]
+  },
+  {
+   "week": "Week 2",
+   "dates": "August 24 - August 28, 2026",
+   "unit": "short vowels e, o & u",
+   "test_date": "Friday, August 28, 2026",
+   "words": [
+    "step",
+    "rock",
+    "shut",
+    "mess",
+    "clock",
+    "luck",
+    "head",
+    "sock",
+    "slump",
+    "crops",
+    "pond",
+    "bugs",
+    "stop",
+    "jumps",
+    "mug",
+    "clap",
+    "sick",
+    "snack",
+    "ready",
+    "does"
+   ]
+  },
+  {
+   "week": "Week 3",
+   "dates": "August 31 - September 4, 2026",
+   "unit": "final e",
+   "test_date": "Friday, September 4, 2026",
+   "words": [
+    "date",
+    "lake",
+    "skate",
+    "plane",
+    "grade",
+    "fine",
+    "life",
+    "rice",
+    "wise",
+    "smile",
+    "rose",
+    "globe",
+    "smoke",
+    "come",
+    "used",
+    "step",
+    "rock",
+    "luck",
+    "sneeze",
+    "stripe"
+   ]
+  },
+  {
+   "week": "Week 4",
+   "dates": "September 8 - September 11, 2026",
+   "unit": "long a",
+   "test_date": "Friday, September 11, 2026",
+   "words": [
+    "plain",
+    "paint",
+    "state",
+    "braid",
+    "sway",
+    "fake",
+    "fail",
+    "tray",
+    "same",
+    "grain",
+    "gray",
+    "weigh",
+    "snail",
+    "stay",
+    "they",
+    "fine",
+    "skate",
+    "globe",
+    "sleigh",
+    "afraid"
+   ]
+  },
+  {
+   "week": "Week 5",
+   "dates": "September 14 - September 18, 2026",
+   "unit": "long o",
+   "test_date": "Friday, September 18, 2026",
+   "words": [
+    "coast",
+    "float",
+    "toad",
+    "coal",
+    "soak",
+    "gold",
+    "sold",
+    "scold",
+    "slope",
+    "broke",
+    "note",
+    "bone",
+    "slow",
+    "show",
+    "foe",
+    "snail",
+    "same",
+    "weigh",
+    "bowl",
+    "program"
+   ]
+  },
+  {
+   "week": "Week 6",
+   "dates": "September 21 - September 25, 2026",
+   "unit": "Unit 1 review",
+   "test_date": "Thursday, September 24, 2026",
+   "words": [
+    "clap",
+    "camp",
+    "hand",
+    "stamp",
+    "step",
+    "mess",
+    "head",
+    "crops",
+    "date",
+    "lake",
+    "skate",
+    "plane",
+    "braid",
+    "fail",
+    "grain",
+    "snail",
+    "coast",
+    "coal",
+    "sold",
+    "broke"
+   ]
+  },
+  {
+   "week": "Week 7",
+   "dates": "September 28 - October 2, 2026",
+   "unit": "Unit 2/Week 1 - long i & long u",
+   "test_date": "Friday, October 2, 2026",
+   "words": [
+    "sky",
+    "right",
+    "cute",
+    "fry",
+    "bright",
+    "mule",
+    "pie",
+    "grind",
+    "music",
+    "tied",
+    "child",
+    "drew",
+    "tight",
+    "cube",
+    "few",
+    "coast",
+    "scold",
+    "bone",
+    "mighty",
+    "Utah"
+   ]
+  },
+  {
+   "week": "Week 8",
+   "dates": "October 5 - October 9, 2026",
+   "unit": "Unit 2/Week 2 - long e",
+   "test_date": "Friday, October 9, 2026",
+   "words": [
+    "heel",
+    "street",
+    "speaks",
+    "week",
+    "freeze",
+    "team",
+    "creek",
+    "seal",
+    "clean",
+    "free",
+    "weak",
+    "cream",
+    "green",
+    "bean",
+    "field",
+    "tight",
+    "tied",
+    "cute",
+    "sixteen",
+    "peanut"
+   ]
+  },
+  {
+   "week": "Week 9",
+   "dates": "October 13 - October 16, 2026",
+   "unit": "Unit 2/Week 3 - words with silent letters",
+   "test_date": "Friday, October 16, 2026",
+   "words": [
+    "wrap",
+    "write",
+    "knock",
+    "wrists",
+    "wreath",
+    "knee",
+    "wrote",
+    "knit",
+    "gnome",
+    "wreck",
+    "knife",
+    "sign",
+    "wring",
+    "knight",
+    "gnaws",
+    "heel",
+    "weak",
+    "field",
+    "wristwatch",
+    "knapsack"
+   ]
+  },
+  {
+   "week": "Week 10",
+   "dates": "October 19 - October 23, 2026",
+   "unit": "Unit 2/Week 4 - words with three letter blends",
+   "test_date": "Friday, October 23, 2026",
+   "words": [
+    "scrubs",
+    "spread",
+    "strong",
+    "screams",
+    "splash",
+    "squeak",
+    "scratch",
+    "spray",
+    "three",
+    "scrape",
+    "streak",
+    "throw",
+    "screen",
+    "strength",
+    "thread",
+    "wrote",
+    "knife",
+    "sign",
+    "streamer",
+    "scribble"
+   ]
+  },
+  {
+   "week": "Week 11",
+   "dates": "October 26 - October 30, 2026",
+   "unit": "Unit 2/Week 5 - digraphs",
+   "test_date": "Friday, October 30, 2026",
+   "words": [
+    "chick",
+    "much",
+    "pitch",
+    "teacher",
+    "lunch",
+    "hatch",
+    "cheese",
+    "stretch",
+    "thick",
+    "truth",
+    "pathway",
+    "them",
+    "fish",
+    "whales",
+    "what",
+    "spray",
+    "streak",
+    "thread",
+    "sandwich",
+    "weather"
+   ]
+  },
+  {
+   "week": "Week 12",
+   "dates": "November 2 - November 6, 2026",
+   "unit": "Unit 2 review - compilation of Unit 2 words",
+   "test_date": "Friday, November 6, 2026",
+   "words": [
+    "sky",
+    "fry",
+    "pie",
+    "tied",
+    "heel",
+    "week",
+    "creek",
+    "free",
+    "wrap",
+    "wrists",
+    "wrote",
+    "wreck",
+    "scrubs",
+    "screams",
+    "scratch",
+    "scrape",
+    "chick",
+    "teacher",
+    "cheese",
+    "truth"
+   ]
+  },
+  {
+   "week": "Week 13",
+   "dates": "November 9 - November 13, 2026",
+   "unit": "Unit 3/Week 1 (r-controlled vowels)",
+   "test_date": "Friday, November 13, 2026",
+   "words": [
+    "whirl",
+    "third",
+    "girls",
+    "firm",
+    "fern",
+    "herds",
+    "stern",
+    "serve",
+    "hurt",
+    "nurse",
+    "turns",
+    "learn",
+    "pearl",
+    "word",
+    "world",
+    "stretch",
+    "thick",
+    "whales",
+    "perfect",
+    "Thursday"
+   ]
+  },
+  {
+   "week": "Week 14",
+   "dates": "November 16 - November 20, 2026",
+   "unit": "Unit 3/Week 2 (r-controlled vowels)",
+   "test_date": "Friday, November 20, 2026",
+   "words": [
+    "sharp",
+    "hard",
+    "artist",
+    "carve",
+    "porch",
+    "storm",
+    "sport",
+    "story",
+    "chore",
+    "shore",
+    "sore",
+    "hoard",
+    "oars",
+    "pour",
+    "your",
+    "learn",
+    "word",
+    "turns",
+    "orchard",
+    "ignore"
+   ]
+  },
+  {
+   "week": "Week 16",
+   "dates": "December 7 - December 11, 2026",
+   "unit": "Unit 3/Week 4 (prefixes pre-, dis- & mis-)",
+   "test_date": "Friday, December 11, 2026",
+   "words": [
+    "misprint",
+    "misread",
+    "mistrust",
+    "misspell",
+    "mistreat",
+    "precut",
+    "preview",
+    "prepaid",
+    "preplan",
+    "preheat",
+    "distrust",
+    "discount",
+    "dishonest",
+    "discover",
+    "disable",
+    "stairs",
+    "rear",
+    "where",
+    "prejudge",
+    "disconnect"
+   ]
+  },
+  {
+   "week": "Week 17",
+   "dates": "December 14 - December 18, 2026",
+   "unit": "Unit 3/Week 5 (diphthongs)",
+   "test_date": "Thursday, December 17, 2026",
+   "words": [
+    "foil",
+    "point",
+    "down",
+    "plow",
+    "proud",
+    "coins",
+    "enjoy",
+    "owl",
+    "round",
+    "bounce",
+    "noise",
+    "joyful",
+    "crowd",
+    "couch",
+    "loudly",
+    "misprint",
+    "prepaid",
+    "discount",
+    "choice",
+    "snowplow"
+   ]
+  }
+ ],
+ "sentences": {
+  "clap": "We clap for the team.",
+  "rack": "Put the books on the rack.",
+  "click": "Click the button.",
+  "camp": "We went to camp in the summer.",
+  "grabs": "He grabs his backpack.",
+  "pink": "My favorite color is pink.",
+  "hand": "Raise your hand.",
+  "glad": "I am glad to see you.",
+  "sick": "She stayed home because she was sick.",
+  "stamp": "Put a stamp on the letter.",
+  "bill": "The bird has a yellow bill.",
+  "grin": "He had a big grin on his face.",
+  "snack": "I ate an apple for a snack.",
+  "miss": "I miss my friend.",
+  "lift": "Can you lift the box?",
+  "cat": "The cat naps in the sun.",
+  "bit": "The puppy bit the toy.",
+  "man": "The man waved hello.",
+  "anthill": "Ants crawled all over the anthill.",
+  "cramp": "I got a cramp in my leg.",
+  "step": "Take one step forward.",
+  "rock": "The rock is smooth.",
+  "shut": "Please shut the door.",
+  "mess": "Please clean up the mess.",
+  "clock": "The clock says three.",
+  "luck": "Good luck on your test!",
+  "head": "Put a hat on your head.",
+  "sock": "I lost one sock.",
+  "slump": "The tired runner began to slump.",
+  "crops": "The farmer grows crops.",
+  "pond": "Ducks swim in the pond.",
+  "bugs": "Bugs like the garden.",
+  "stop": "Stop at the red light.",
+  "jumps": "The frog jumps high.",
+  "mug": "My mug is full of cocoa.",
+  "ready": "Are you ready to go?",
+  "does": "She does her homework.",
+  "date": "Write the date on your paper.",
+  "lake": "We swam in the lake.",
+  "skate": "I like to skate at the rink.",
+  "plane": "The plane flew over our house.",
+  "grade": "Sawyer is in third grade.",
+  "fine": "I feel fine today.",
+  "life": "The plant needs water for life.",
+  "rice": "We ate rice with dinner.",
+  "wise": "The wise owl knew the answer.",
+  "smile": "Her smile made me happy.",
+  "rose": "The rose is red.",
+  "globe": "We found Florida on the globe.",
+  "smoke": "Smoke rose from the campfire.",
+  "come": "Come sit with me.",
+  "used": "I used a pencil to write.",
+  "sneeze": "The pepper made me sneeze.",
+  "stripe": "The zebra has a black stripe.",
+  "plain": "The plain shirt had no design.",
+  "paint": "We paint with bright colors.",
+  "state": "Florida is a state.",
+  "braid": "She wore her hair in a braid.",
+  "sway": "The trees sway in the wind.",
+  "fake": "The fake snake looked real.",
+  "fail": "Keep trying and you will not fail.",
+  "tray": "Put the cups on the tray.",
+  "same": "We have the same shoes.",
+  "grain": "A grain of sand is tiny.",
+  "gray": "The sky is gray today.",
+  "weigh": "Weigh the apples on the scale.",
+  "snail": "The snail moved slowly.",
+  "stay": "Please stay on the path.",
+  "they": "They went to the park.",
+  "sleigh": "The sleigh slid through the snow.",
+  "afraid": "The puppy was afraid of the thunder.",
+  "coast": "We drove along the coast.",
+  "float": "The boat can float.",
+  "toad": "The toad hopped away.",
+  "coal": "The old train burned coal.",
+  "soak": "Soak the towel in water.",
+  "gold": "The ring is made of gold.",
+  "sold": "The store sold all the cookies.",
+  "scold": "Do not scold the puppy.",
+  "slope": "We slid down the snowy slope.",
+  "broke": "The glass broke.",
+  "note": "She wrote a note to her friend.",
+  "bone": "The dog buried a bone.",
+  "slow": "The turtle is slow.",
+  "show": "We watched a show.",
+  "foe": "The hero faced a foe.",
+  "bowl": "The bowl is full of soup.",
+  "program": "We watched a program on TV.",
+  "sky": "The sky is bright blue today.",
+  "right": "Turn right at the corner.",
+  "cute": "The little puppy is so cute.",
+  "fry": "Mom will fry eggs for breakfast.",
+  "bright": "The sun is bright.",
+  "mule": "The mule carried the bags.",
+  "pie": "We ate warm apple pie after dinner.",
+  "grind": "Grind the pepper.",
+  "music": "I like to listen to music.",
+  "tied": "She tied a big bow in her hair.",
+  "child": "The child laughed.",
+  "drew": "He drew a picture of a cat.",
+  "tight": "Hold on tight to the rope.",
+  "cube": "The ice cube is cold.",
+  "few": "A few birds sat on the fence.",
+  "mighty": "The mighty lion roared.",
+  "Utah": "Utah is a state in the west.",
+  "heel": "I have a blister on my heel from my new shoes.",
+  "street": "We live on a quiet street with tall trees.",
+  "speaks": "My teacher speaks clearly so everyone can hear.",
+  "week": "Next week we have a spelling test on Friday.",
+  "freeze": "Water will freeze into ice in the cold.",
+  "team": "Sawyer cheers for her team at the game.",
+  "creek": "We skipped rocks in the little creek.",
+  "seal": "The seal clapped its flippers at the zoo.",
+  "clean": "Please help me clean up the toys.",
+  "free": "The library books are free to borrow.",
+  "weak": "My arms felt weak after swimming so long.",
+  "cream": "I put whipped cream on my hot chocolate.",
+  "green": "The grass is green after the rain.",
+  "bean": "I planted a green bean in the garden.",
+  "field": "The kids ran across the big field at recess.",
+  "sixteen": "My big sister just turned sixteen.",
+  "peanut": "I packed a peanut butter sandwich for lunch.",
+  "wrap": "Please wrap the gift in pretty paper.",
+  "write": "I will write a note to my friend.",
+  "knock": "Please knock on the door before you come in.",
+  "wrists": "She wore colorful bracelets on both wrists.",
+  "wreath": "We hung a green wreath on the front door.",
+  "knee": "I scraped my knee when I fell off my bike.",
+  "wrote": "Sawyer wrote her spelling words in her planner.",
+  "knit": "Grandma likes to knit warm scarves.",
+  "gnome": "A tiny garden gnome sits by the flowers.",
+  "wreck": "The storm did not wreck our treehouse.",
+  "knife": "Use a safe knife to cut the apple.",
+  "sign": "The stop sign is bright red.",
+  "wring": "Wring out the wet towel before you hang it up.",
+  "knight": "The brave knight protected the castle.",
+  "gnaws": "The puppy gnaws on his chew toy.",
+  "wristwatch": "Dad checked the time on his wristwatch.",
+  "knapsack": "I packed my lunch in my knapsack for the hike.",
+  "scrubs": "Mom scrubs the muddy pan until it shines.",
+  "spread": "I spread peanut butter on my toast.",
+  "strong": "The cheer flyer stood on her strong teammates.",
+  "screams": "My little cousin screams with joy on the swing.",
+  "splash": "We heard a big splash when Dad jumped in the pool.",
+  "squeak": "The mouse made a tiny squeak.",
+  "scratch": "Try not to scratch your bug bite.",
+  "spray": "Use the hose to spray the flowers with water.",
+  "three": "I have three bows for my cheer practice.",
+  "scrape": "I got a scrape on my elbow at recess.",
+  "streak": "A bright streak of lightning lit up the sky.",
+  "throw": "Can you throw the ball to me?",
+  "screen": "The movie played on a big screen.",
+  "strength": "It takes strength to lift a heavy box.",
+  "thread": "Grandma used blue thread to sew my button.",
+  "streamer": "We hung a pink streamer for the party.",
+  "scribble": "My baby brother likes to scribble with crayons.",
+  "chick": "The fluffy yellow chick chirped at the farm.",
+  "much": "Thank you so much for the birthday card.",
+  "pitch": "Dad will pitch the ball to me at the park.",
+  "teacher": "My teacher reads us a story after lunch.",
+  "lunch": "I packed a turkey sandwich for lunch.",
+  "hatch": "The baby bird will hatch from its egg soon.",
+  "cheese": "I like melted cheese on my pizza.",
+  "stretch": "We stretch our legs before cheer practice.",
+  "thick": "The thick blanket kept me warm all night.",
+  "truth": "Always tell the truth, even when it is hard.",
+  "pathway": "A stone pathway leads to our front door.",
+  "them": "I gave my friends a snack and shared it with them.",
+  "fish": "The orange fish swam around the tank.",
+  "whales": "Big whales splash in the ocean.",
+  "what": "What time does the game start?",
+  "sandwich": "I made a peanut butter sandwich.",
+  "weather": "The weather is sunny and warm today.",
+  "whirl": "Leaves whirl in the wind.",
+  "third": "She came in third place.",
+  "girls": "The girls cheered loudly.",
+  "firm": "Hold the rope with a firm grip.",
+  "fern": "A green fern grew by the path.",
+  "herds": "Herds of cows graze in the field.",
+  "stern": "The coach gave a stern look.",
+  "serve": "Please serve the pizza now.",
+  "hurt": "My knee hurt after I fell.",
+  "nurse": "The nurse put on a bandage.",
+  "turns": "She takes turns on the swing.",
+  "learn": "I learn new words each week.",
+  "pearl": "The oyster held a shiny pearl.",
+  "word": "Write each spelling word once.",
+  "world": "Earth is our world.",
+  "perfect": "Practice makes a perfect catch.",
+  "Thursday": "We have practice on Thursday.",
+  "sharp": "The knife is very sharp.",
+  "hard": "The rock is hard.",
+  "artist": "The artist painted a sunset.",
+  "carve": "We carve a pumpkin.",
+  "porch": "We sit on the porch.",
+  "storm": "A storm rolled in.",
+  "sport": "Cheer is my favorite sport.",
+  "story": "Read me a bedtime story.",
+  "chore": "My chore is to feed the dog.",
+  "shore": "Waves roll onto the shore.",
+  "sore": "My legs are sore from practice.",
+  "hoard": "A squirrel will hoard acorns.",
+  "oars": "He pulled the oars of the boat.",
+  "pour": "Pour the milk slowly.",
+  "your": "Is this your jacket?",
+  "orchard": "We picked apples in the orchard.",
+  "ignore": "Do not ignore the coach.",
+  "misprint": "There is a misprint in the book.",
+  "misread": "I misread the sign.",
+  "mistrust": "Do not mistrust your friends.",
+  "misspell": "Try not to misspell that word.",
+  "mistreat": "Never mistreat a pet.",
+  "precut": "The fruit came precut.",
+  "preview": "We watched a preview of the movie.",
+  "prepaid": "The ticket is prepaid.",
+  "preplan": "We preplan our trips.",
+  "preheat": "Preheat the oven first.",
+  "distrust": "The cat showed distrust of the dog.",
+  "discount": "I got a discount on my shoes.",
+  "dishonest": "It is wrong to be dishonest.",
+  "discover": "We discover shells at the beach.",
+  "disable": "Please disable the alarm.",
+  "stairs": "She walked up the stairs.",
+  "rear": "Sit in the rear of the car.",
+  "where": "Where is my cheer bow?",
+  "prejudge": "Do not prejudge a new classmate.",
+  "disconnect": "Please disconnect the charger.",
+  "foil": "I wrap the cookie in foil.",
+  "point": "Please point to the answer.",
+  "down": "The ball rolled down the hill.",
+  "plow": "The farmer used a plow in the field.",
+  "proud": "I am proud of my team.",
+  "coins": "She saved coins in a jar.",
+  "enjoy": "I enjoy reading at night.",
+  "owl": "The owl hooted in the tree.",
+  "round": "A ball is round.",
+  "bounce": "I can bounce the ball.",
+  "noise": "The loud noise woke me up.",
+  "joyful": "The joyful kids sang a song.",
+  "crowd": "A big crowd cheered for the team.",
+  "couch": "The cat sleeps on the couch.",
+  "loudly": "He laughed loudly.",
+  "choice": "It was a hard choice.",
+  "snowplow": "The snowplow cleared the road."
+ }
+}</script>
+<script id="semester-lucy" type="application/json">{
+ "title": "Winter Break Review",
+ "subtitle": "All semester spelling words",
+ "default_when": {
+  "week": "Week 18",
+  "dates": "December 14 - December 18, 2026"
+ },
+ "weeks": [
+  {
+   "week": "Week 11",
+   "dates": "October 19 - October 23, 2026",
+   "test_date": "Friday, October 23, 2026",
+   "words": [
+    "at",
+    "mat",
+    "sat",
+    "we",
+    "can",
+    "ship",
+    "shop",
+    "shed",
+    "shin",
+    "shot"
+   ]
+  },
+  {
+   "week": "Week 12",
+   "dates": "October 26 - October 30, 2026",
+   "test_date": "Thursday, October 29, 2026",
+   "words": [
+    "map",
+    "sap",
+    "pat",
+    "do",
+    "like"
+   ]
+  },
+  {
+   "week": "Week 13",
+   "dates": "November 2 - November 6, 2026",
+   "test_date": "Friday, November 6, 2026",
+   "words": [
+    "fat",
+    "tap",
+    "am",
+    "you",
+    "and",
+    "thick",
+    "lash",
+    "rush",
+    "shut",
+    "thin"
+   ]
+  },
+  {
+   "week": "Week 14",
+   "dates": "November 9 - November 13, 2026",
+   "test_date": "Friday, November 13, 2026",
+   "words": [
+    "sad",
+    "mad",
+    "dad",
+    "see",
+    "my",
+    "sack",
+    "quack",
+    "rock",
+    "pick",
+    "luck"
+   ]
+  },
+  {
+   "week": "Week 15",
+   "dates": "November 16 - November 20, 2026",
+   "test_date": "Thursday, November 19, 2026",
+   "words": [
+    "man",
+    "did",
+    "sit",
+    "he",
+    "the",
+    "shock",
+    "chip",
+    "thin",
+    "such",
+    "much"
+   ]
+  },
+  {
+   "week": "Week 17",
+   "dates": "December 7 - December 11, 2026",
+   "test_date": "Friday, December 11, 2026",
+   "words": [
+    "not",
+    "nap",
+    "dot",
+    "is",
+    "on",
+    "whiz",
+    "whack",
+    "whim",
+    "wish",
+    "chick"
+   ]
+  },
+  {
+   "week": "Week 18",
+   "dates": "December 14 - December 18, 2026",
+   "test_date": "Thursday, December 17, 2026",
+   "words": [
+    "fun",
+    "cup",
+    "cut",
+    "was",
+    "she",
+    "chess",
+    "miss",
+    "yell",
+    "cuff",
+    "buzz"
+   ]
+  }
+ ],
+ "sentences": {
+  "at": "We play at the beach.",
+  "mat": "The cat sat on the mat.",
+  "sat": "I sat in the sand.",
+  "we": "We like to play ball.",
+  "can": "I can hit the ball.",
+  "ship": "The big ship is on the sea.",
+  "shop": "We shop for a new ball.",
+  "shed": "The ball is in the shed.",
+  "shin": "I bumped my shin.",
+  "shot": "That was a great shot!",
+  "map": "We look at the map.",
+  "sap": "The tree has sticky sap.",
+  "pat": "I pat my dog.",
+  "do": "I do my best.",
+  "like": "I like to play ball.",
+  "fat": "The cat is fat.",
+  "tap": "I tap the drum.",
+  "am": "I am happy.",
+  "you": "I like you.",
+  "and": "Mom and Dad smile.",
+  "thick": "The book is thick.",
+  "lash": "An eye lash is tiny.",
+  "rush": "Do not rush.",
+  "shut": "Shut the door.",
+  "thin": "The paper is thin.",
+  "sad": "I feel sad.",
+  "mad": "Do not get mad.",
+  "dad": "My dad can help.",
+  "see": "I see a bird.",
+  "my": "This is my book.",
+  "sack": "I have a sack.",
+  "quack": "Ducks say quack.",
+  "rock": "I sit on a rock.",
+  "pick": "I pick a flower.",
+  "luck": "Good luck today.",
+  "man": "The man waves.",
+  "did": "I did it!",
+  "sit": "Please sit down.",
+  "he": "He can run.",
+  "the": "I see the dog.",
+  "shock": "The noise was a shock.",
+  "chip": "I eat a chip.",
+  "such": "It is such fun.",
+  "much": "Thank you very much.",
+  "not": "The cup is not full.",
+  "nap": "The baby takes a nap.",
+  "dot": "I see a red dot.",
+  "is": "It is hot.",
+  "on": "The cat is on the bed.",
+  "whiz": "The ball can whiz by.",
+  "whack": "I whack the ball.",
+  "whim": "It was a whim.",
+  "wish": "Make a wish.",
+  "chick": "The chick is little.",
+  "fun": "We had fun at the park.",
+  "cup": "The cup is full.",
+  "cut": "I cut the paper.",
+  "was": "It was hot.",
+  "she": "She is my friend.",
+  "chess": "We play chess.",
+  "miss": "I miss my mom.",
+  "yell": "Do not yell.",
+  "cuff": "The cuff is on my sleeve.",
+  "buzz": "The bee can buzz."
+ },
+ "sounds": {
+  "at": [
+   "aah",
+   "tuh"
+  ],
+  "mat": [
+   "mmm",
+   "aah",
+   "tuh"
+  ],
+  "sat": [
+   "sss",
+   "aah",
+   "tuh"
+  ],
+  "we": [
+   "wuh",
+   "eee"
+  ],
+  "can": [
+   "kuh",
+   "aah",
+   "nnn"
+  ],
+  "ship": [
+   "shh",
+   "ih",
+   "puh"
+  ],
+  "shop": [
+   "shh",
+   "aw",
+   "puh"
+  ],
+  "shed": [
+   "shh",
+   "eh",
+   "duh"
+  ],
+  "shin": [
+   "shh",
+   "ih",
+   "nnn"
+  ],
+  "shot": [
+   "shh",
+   "aw",
+   "tuh"
+  ],
+  "map": [
+   "mmm",
+   "aah",
+   "puh"
+  ],
+  "sap": [
+   "sss",
+   "aah",
+   "puh"
+  ],
+  "pat": [
+   "puh",
+   "aah",
+   "tuh"
+  ],
+  "do": [
+   "duh",
+   "ooo"
+  ],
+  "like": [
+   "lll",
+   "eye",
+   "kuh"
+  ],
+  "fat": [
+   "fff",
+   "aah",
+   "tuh"
+  ],
+  "tap": [
+   "tuh",
+   "aah",
+   "puh"
+  ],
+  "am": [
+   "aah",
+   "mmm"
+  ],
+  "you": [
+   "yuh",
+   "ooo"
+  ],
+  "and": [
+   "aah",
+   "nnn",
+   "duh"
+  ],
+  "thick": [
+   "thh",
+   "ih",
+   "kuh"
+  ],
+  "lash": [
+   "lll",
+   "aah",
+   "shh"
+  ],
+  "rush": [
+   "rrr",
+   "uh",
+   "shh"
+  ],
+  "shut": [
+   "shh",
+   "uh",
+   "tuh"
+  ],
+  "thin": [
+   "thh",
+   "ih",
+   "nnn"
+  ],
+  "sad": [
+   "sss",
+   "aah",
+   "duh"
+  ],
+  "mad": [
+   "mmm",
+   "aah",
+   "duh"
+  ],
+  "dad": [
+   "duh",
+   "aah",
+   "duh"
+  ],
+  "see": [
+   "sss",
+   "eee"
+  ],
+  "my": [
+   "mmm",
+   "eye"
+  ],
+  "sack": [
+   "sss",
+   "aah",
+   "kuh"
+  ],
+  "quack": [
+   "kwuh",
+   "aah",
+   "kuh"
+  ],
+  "rock": [
+   "rrr",
+   "ah",
+   "kuh"
+  ],
+  "pick": [
+   "puh",
+   "ih",
+   "kuh"
+  ],
+  "luck": [
+   "lll",
+   "uh",
+   "kuh"
+  ],
+  "man": [
+   "mmm",
+   "aah",
+   "nnn"
+  ],
+  "did": [
+   "duh",
+   "ih",
+   "duh"
+  ],
+  "sit": [
+   "sss",
+   "ih",
+   "tuh"
+  ],
+  "he": [
+   "h",
+   "eee"
+  ],
+  "the": [
+   "thh",
+   "uh"
+  ],
+  "shock": [
+   "shh",
+   "ah",
+   "kuh"
+  ],
+  "chip": [
+   "chh",
+   "ih",
+   "puh"
+  ],
+  "such": [
+   "sss",
+   "uh",
+   "chh"
+  ],
+  "much": [
+   "mmm",
+   "uh",
+   "chh"
+  ],
+  "not": [
+   "nnn",
+   "ah",
+   "tuh"
+  ],
+  "nap": [
+   "nnn",
+   "aah",
+   "puh"
+  ],
+  "dot": [
+   "duh",
+   "ah",
+   "tuh"
+  ],
+  "is": [
+   "ih",
+   "zzz"
+  ],
+  "on": [
+   "ah",
+   "nnn"
+  ],
+  "whiz": [
+   "wh",
+   "ih",
+   "zzz"
+  ],
+  "whack": [
+   "wh",
+   "aah",
+   "kuh"
+  ],
+  "whim": [
+   "wh",
+   "ih",
+   "mmm"
+  ],
+  "wish": [
+   "wh",
+   "ih",
+   "shh"
+  ],
+  "chick": [
+   "chh",
+   "ih",
+   "kuh"
+  ],
+  "fun": [
+   "fff",
+   "uh",
+   "nnn"
+  ],
+  "cup": [
+   "kuh",
+   "uh",
+   "puh"
+  ],
+  "cut": [
+   "kuh",
+   "uh",
+   "tuh"
+  ],
+  "was": [
+   "wuh",
+   "uh",
+   "zzz"
+  ],
+  "she": [
+   "shh",
+   "eee"
+  ],
+  "chess": [
+   "chh",
+   "eh",
+   "sss"
+  ],
+  "miss": [
+   "mmm",
+   "ih",
+   "sss"
+  ],
+  "yell": [
+   "yuh",
+   "eh",
+   "lll"
+  ],
+  "cuff": [
+   "kuh",
+   "uh",
+   "fff"
+  ],
+  "buzz": [
+   "buh",
+   "uh",
+   "zzz"
+  ]
+ }
 }</script>
 <script>
 (function () {
@@ -445,6 +1669,57 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
+
+  /* ---------- winter break semester review ---------- */
+  function readSem(id) { try { var el = document.getElementById(id); var v = el ? JSON.parse(el.textContent) : null; return v && v.weeks && v.weeks.length ? v : null; } catch (e) { return null; } }
+  var SEMESTER = { sawyer: readSem("semester-sawyer"), lucy: readSem("semester-lucy") };
+  var REVIEW = null;          // semester data for the current kid, or null
+  var reviewSel = "all";      // "all" | "w<index>" | "week" (the current weekly list)
+  var reviewActive = false;   // review is offered while the kid's weekly list is still the pre-break list
+  function reviewApplies() {
+    var S = SEMESTER[KID]; if (!S) return false;
+    var dw = S.default_when || {};
+    return (DATA.week || "") === dw.week && (DATA.dates || "") === dw.dates;
+  }
+  function uniqWords(list) { var seen = {}, out = []; list.forEach(function (w) { var k = norm(w); if (!seen[k]) { seen[k] = 1; out.push(w); } }); return out; }
+  function allSemesterWords() { var a = []; REVIEW.weeks.forEach(function (wk) { a = a.concat(wk.words || []); }); return uniqWords(a); }
+  function reviewItems() {
+    var S = REVIEW.sentences || {}, ws;
+    if (reviewSel === "all") ws = allSemesterWords();
+    else { var i = parseInt(reviewSel.slice(1), 10); ws = (REVIEW.weeks[i] || {}).words || []; }
+    return ws.map(function (w) { return { word: w, sentence: S[w] || "", bonus: false }; });
+  }
+  function reviewLabel() {
+    if (reviewSel === "all") return "All semester words (mixed)";
+    if (reviewSel === "week") return "This week's list (" + (DATA.week || "") + ")";
+    var wk = REVIEW.weeks[parseInt(reviewSel.slice(1), 10)]; return wk ? wk.week + " (" + wk.dates + ")" : "";
+  }
+  function inReview() { return reviewActive && reviewSel !== "week"; }
+  function setupReview() {
+    reviewActive = reviewApplies();
+    REVIEW = reviewActive ? SEMESTER[KID] : null;
+    var box = $("reviewBox");
+    if (!reviewActive) { box.style.display = "none"; reviewSel = "week"; return; }
+    var saved = lsGet("reviewSel", null);
+    reviewSel = (saved === "all" || saved === "week" || (typeof saved === "string" && /^w\d+$/.test(saved) && REVIEW.weeks[parseInt(saved.slice(1), 10)])) ? saved : "all";
+    box.style.display = "block";
+    renderReviewGrid();
+  }
+  function renderReviewGrid() {
+    var g = $("reviewGrid"); g.innerHTML = "";
+    function btn(sel, label, sub, cls) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "review-btn" + (cls ? " " + cls : "") + (reviewSel === sel ? " on" : "");
+      b.setAttribute("data-sel", sel);
+      b.textContent = label; if (sub) { var sm = document.createElement("small"); sm.textContent = sub; b.appendChild(sm); }
+      b.addEventListener("click", function () { SFX.click(); reviewSel = sel; lsSet("reviewSel", sel); renderReviewGrid(); refreshStart(); });
+      g.appendChild(b);
+    }
+    var n = allSemesterWords().length;
+    btn("all", "🌟 All semester words (mixed)", n + " different words", "all");
+    REVIEW.weeks.forEach(function (wk, i) { btn("w" + i, wk.week, (wk.words || []).length + " words"); });
+    btn("week", "📋 " + (DATA.week || "This week") + " only", "last list before break");
+  }
+
   /* ---------- word list (built-in or custom) ---------- */
   function builtinList() {
     var s = DATA.sentences || {};
@@ -452,6 +1727,7 @@
     return { words: (DATA.words || []).map(function (w) { return mk(w); }), bonus: (DATA.bonus || []).map(function (w) { return mk(w, true); }) };
   }
   function getList() {
+    if (inReview()) return { words: reviewItems(), bonus: [], custom: false, review: true };
     var c = lsGet("custom", null);
     if (c && c.listId === LIST_ID && c.words && c.words.length) return { words: c.words, bonus: c.bonus || [], custom: true };
     var b = builtinList(); b.custom = false; return b;
@@ -592,15 +1868,23 @@
   var queue = [], idx = 0, cur = null, results = [], busy = false, revealed = false, revealTimer = null;
   function revealAfter() { return lsGet("revealAfter", 3); }
   function show(id) { document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); }); $(id).classList.add("active"); }
+  function missedKey() { return inReview() ? "missed.review." + reviewSel : "missed"; }
   function missedSaved() {
-    var m = lsGet("missed", null); if (!m || m.listId !== LIST_ID) return [];
+    var m = lsGet(missedKey(), null); if (!m || m.listId !== LIST_ID) return [];
     var L = getList(), all = L.words.concat(L.bonus), keys = {};
     m.words.forEach(function (w) { keys[norm(w)] = 1; });
     return all.filter(function (x) { return keys[norm(x.word)]; });
   }
   function refreshStart() {
     var L = getList();
-    $("weekInfo").textContent = "📅 " + (DATA.week || "") + (DATA.dates ? " (" + DATA.dates + ")" : "");
+    if (inReview()) {
+      $("weekInfo").textContent = "❄️ Winter Break Review · " + reviewLabel();
+      $("startBig").textContent = "Winter break review, " + NAME + "! Let's practice your semester spelling words! ⛄";
+    } else {
+      $("weekInfo").textContent = "📅 " + (DATA.week || "") + (DATA.dates ? " (" + DATA.dates + ")" : "");
+      $("startBig").textContent = KIDS[KID].startText;
+    }
+    if (reviewActive) $("sheetsLink").textContent = "🖨️ Printable winter break review sheets";
     $("countInfo").textContent = L.words.length + " words" + (L.bonus.length ? " + " + L.bonus.length + " bonus" : "") + (L.custom ? " · custom list" : "");
     $("bonusWrap").style.display = L.bonus.length ? "inline-flex" : "none";
     var m = missedSaved(), b = $("startMissedBtn");
@@ -621,6 +1905,7 @@
       if (results[i]) s.className += results[i].misses === 0 ? " first" : " later";
       d.appendChild(s);
     });
+    d.classList.toggle("many", queue.length > 30);
   }
   function nextWord(first) {
     cur = queue[idx]; cur.misses = 0; revealed = false; busy = false;
@@ -697,7 +1982,7 @@
     var prev = lsGet("missed", null), set = {};
     if (prev && prev.listId === LIST_ID) prev.words.forEach(function (w) { set[norm(w)] = w; });
     results.forEach(function (r) { if (r.misses > 0) set[norm(r.word)] = r.word; else delete set[norm(r.word)]; });
-    lsSet("missed", { listId: LIST_ID, words: Object.keys(set).map(function (k) { return set[k]; }) });
+    lsSet(missedKey(), { listId: LIST_ID, words: Object.keys(set).map(function (k) { return set[k]; }) });
     lastTricky = tricky.map(function (r) { return r.word; });
     SFX.cheer(); shakePoms(); confetti(160); setTimeout(function () { confetti(100); }, 900);
     Speech.speak([stars === 3 ? "Wow! Amazing job, " + NAME + "!" : "Great job, " + NAME + "! You finished!"], 0.9);
@@ -780,7 +2065,7 @@
   $("voiceSel").addEventListener("change", function () { var n = this.value; Speech.voices.forEach(function (v) { if (v.name === n) Speech.voice = v; }); lsSet("voice", n); });
   $("rateRange").addEventListener("input", function () { Speech.rate = parseFloat(this.value); $("rateVal").textContent = Speech.rate.toFixed(2); lsSet("rate", Speech.rate); });
   $("testVoice").addEventListener("click", function () { Speech.speak(["sky.", "The sky is bright blue today.", "sky."]); });
-  $("clearProgress").addEventListener("click", function () { lsDel("missed"); $("saveMsg").textContent = "Tricky-word list cleared ✔"; });
+  $("clearProgress").addEventListener("click", function () { lsDel("missed"); if (REVIEW) { lsDel("missed.review.all"); REVIEW.weeks.forEach(function (_, i) { lsDel("missed.review.w" + i); }); } $("saveMsg").textContent = "Tricky-word list cleared ✔"; });
 
   /* ---------- kid picker ---------- */
   function drawBall(svg) {
@@ -811,7 +2096,10 @@
     document.body.className = "kid-" + k;
     $("appTitle").textContent = K.title; document.title = K.name + "'s Spelling Practice!";
     $("startBig").textContent = K.startText;
-    $("sheetsLink").style.display = k === "sawyer" ? "inline-block" : "none";
+    setupReview();
+    // Sawyer's sheets link as before; during the break review Lucy gets a link to her own review sheets too.
+    $("sheetsLink").style.display = (k === "sawyer" || (k === "lucy" && reviewActive)) ? "inline-block" : "none";
+    $("sheetsLink").setAttribute("href", k === "lucy" ? "https://tankjdf12.github.io/volley-spell-kxpr/lucy-practice-sheets.pdf" : "practice-sheets.pdf");
     $("switchKidBtn").style.display = hasLucy() ? "inline-block" : "none";
     drawArt(k); setMuteIcon(); refreshStart(); show("screen-start");
   }
